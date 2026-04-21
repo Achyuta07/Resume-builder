@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Builder</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="app-header">
+        <a class="brand" href="#" aria-label="Resume Builder home">
+            <span class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" role="img">
+                    <path d="M6 2h9l5 5v15H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm8 1.8V8h4.2L14 3.8ZM8 12h8v-1.6H8V12Zm0 3.6h8V14H8v1.6Zm0 3.6h5v-1.6H8v1.6Z"/>
+                </svg>
+            </span>
+            <span>Resume Builder</span>
+        </a>
+
+        <nav class="top-actions" aria-label="Resume actions">
+            <button class="icon-button" id="loadSample" type="button" title="Load sample">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v3H4V4Zm0 5h10v3H4V9Zm0 5h16v3H4v-3Zm0 5h10v1H4v-1Zm12-10h4v3h-4V9Z"/></svg>
+                <span>Sample</span>
+            </button>
+            <button class="icon-button" id="clearForm" type="button" title="Clear form">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l1 2h5v2H3V5h5l1-2Zm-3 6h12l-1 12H7L6 9Zm4 2v8h2v-8h-2Zm4 0v8h2v-8h-2Z"/></svg>
+                <span>Clear</span>
+            </button>
+            <button class="primary-button" id="printResume" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12v6H6V2Zm-2 8h16a2 2 0 0 1 2 2v6h-4v4H6v-4H2v-6a2 2 0 0 1 2-2Zm4 7v3h8v-3H8Zm10-3.5a1.2 1.2 0 1 0 0-2.4 1.2 1.2 0 0 0 0 2.4Z"/></svg>
+                <span>Print</span>
+            </button>
+        </nav>
+    </header>
+
+    <main class="workspace submission-mode" id="workspace">
+        <section class="builder-panel" aria-label="Applicant information">
+            <div class="panel-heading">
+                <div>
+                    <p class="eyebrow">Applicant</p>
+                    <h1>Job ready resume</h1>
+                </div>
+                <div class="score-box" aria-live="polite">
+                    <span id="resumeScore">0</span>
+                    <small>Score</small>
+                </div>
+            </div>
+
+            <section id="submissionStatus" class="submission-status" aria-live="polite">
+                <div>
+                    <p class="eyebrow">Submission</p>
+                    <h2 id="buildTitle">Submit all details</h2>
+                    <p id="buildText">The resume will be generated only after the required information is complete.</p>
+                </div>
+                <div class="build-progress" aria-hidden="true">
+                    <span id="buildProgress"></span>
+                </div>
+                <p id="buildTimer" class="build-timer">Waiting for details</p>
+                <ul id="requiredChecklist" class="required-checklist"></ul>
+            </section>
+
+            <form id="resumeForm" autocomplete="on">
+                <section class="form-section">
+                    <h2>Profile</h2>
+                    <div class="grid two">
+                        <label>Full name
+                            <input name="fullName" type="text" placeholder="Achyuta M S">
+                        </label>
+                        <label>Job title
+                            <input name="jobTitle" type="text" placeholder="Frontend Developer">
+                        </label>
+                        <label>Email
+                            <input name="email" type="email" placeholder="name@email.com">
+                        </label>
+                        <label>Phone
+                            <input name="phone" type="tel" placeholder="+91 98765 43210">
+                        </label>
+                        <label>Location
+                            <input name="location" type="text" placeholder="Mysuru, India">
+                        </label>
+                        <label>Portfolio
+                            <input name="portfolio" type="url" placeholder="https://your-site.com">
+                        </label>
+                        <label>LinkedIn
+                            <input name="linkedin" type="url" placeholder="https://linkedin.com/in/username">
+                        </label>
+                        <label>GitHub
+                            <input name="github" type="url" placeholder="https://github.com/username">
+                        </label>
+                    </div>
+                    <label>Professional summary
+                        <textarea name="summary" rows="5" placeholder="Write 3 to 4 lines focused on skills, projects, tools, and the role you want."></textarea>
+                    </label>
+                </section>
+
+                <section class="form-section">
+                    <div class="section-row">
+                        <h2>Skills</h2>
+                        <button class="mini-button" id="suggestSkills" type="button">Suggest</button>
+                    </div>
+                    <label>Skills
+                        <textarea name="skills" rows="4" placeholder="JavaScript, React, Python, SQL, Git, REST APIs"></textarea>
+                    </label>
+                </section>
+
+                <section class="form-section dynamic-section" data-section="experience">
+                    <div class="section-row">
+                        <h2>Experience</h2>
+                        <button class="mini-button add-entry" type="button" data-target="experience">Add</button>
+                    </div>
+                    <div id="experienceEntries" class="entry-list"></div>
+                </section>
+
+                <section class="form-section dynamic-section" data-section="projects">
+                    <div class="section-row">
+                        <h2>Projects</h2>
+                        <button class="mini-button add-entry" type="button" data-target="projects">Add</button>
+                    </div>
+                    <div id="projectEntries" class="entry-list"></div>
+                </section>
+
+                <section class="form-section dynamic-section" data-section="education">
+                    <div class="section-row">
+                        <h2>Education</h2>
+                        <button class="mini-button add-entry" type="button" data-target="education">Add</button>
+                    </div>
+                    <div id="educationEntries" class="entry-list"></div>
+                </section>
+
+                <section class="form-section">
+                    <h2>Documents</h2>
+                    <div class="grid two">
+                        <label>Applicant photo
+                            <input id="photoUpload" name="photoUpload" type="file" accept="image/*">
+                        </label>
+                        <label>Certificates and files
+                            <input id="documentUpload" name="documentUpload" type="file" multiple>
+                        </label>
+                    </div>
+                    <p class="helper-text">Upload images, PDFs, certificates, and other supporting files. Each file must be 3 MB or smaller.</p>
+                    <div id="uploadMessage" class="upload-message" role="status" aria-live="polite"></div>
+                    <div id="uploadedFiles" class="file-list" aria-label="Uploaded documents"></div>
+                </section>
+
+                <section class="form-section">
+                    <h2>Extra</h2>
+                    <div class="grid two">
+                        <label>Certifications
+                            <textarea name="certifications" rows="4" placeholder="Google UX Design Certificate, AWS Cloud Practitioner"></textarea>
+                        </label>
+                        <label>Languages
+                            <textarea name="languages" rows="4" placeholder="English, Kannada, Hindi"></textarea>
+                        </label>
+                    </div>
+                </section>
+
+                <section class="form-section">
+                    <h2>Style</h2>
+                    <div class="grid two compact">
+                        <label>Template
+                            <select name="template">
+                                <option value="classic">Classic</option>
+                                <option value="modern">Modern</option>
+                                <option value="compact">Compact</option>
+                            </select>
+                        </label>
+                        <label>Accent
+                            <input name="accent" type="color" value="#f97316">
+                        </label>
+                    </div>
+                </section>
+            </form>
+        </section>
+
+        <aside class="preview-panel" aria-label="Resume preview">
+            <div class="preview-toolbar">
+                <div>
+                    <p class="eyebrow">Generated Resume</p>
+                    <h2 id="previewNameLabel">Final resume</h2>
+                </div>
+                <div class="preview-actions">
+                    <div class="checks">
+                        <span id="atsStatus">Needs details</span>
+                    </div>
+                    <button class="mini-button" id="editResume" type="button">Edit side by side</button>
+                </div>
+            </div>
+
+            <article id="resumePreview" class="resume-sheet template-classic">
+                <header class="resume-head">
+                    <img id="previewPhoto" class="resume-photo" alt="Applicant photo">
+                    <div>
+                        <h2 data-preview="fullName">Your Name</h2>
+                        <p data-preview="jobTitle">Target Job Title</p>
+                        <div class="contact-line" id="previewContact"></div>
+                    </div>
+                </header>
+
+                <section class="resume-block" data-block="summary">
+                    <h3>Summary</h3>
+                    <p data-preview="summary">A focused professional summary will appear here.</p>
+                </section>
+
+                <section class="resume-block" data-block="skills">
+                    <h3>Skills</h3>
+                    <ul id="previewSkills" class="tag-list"></ul>
+                </section>
+
+                <section class="resume-block" data-block="experience">
+                    <h3>Experience</h3>
+                    <div id="previewExperience"></div>
+                </section>
+
+                <section class="resume-block" data-block="projects">
+                    <h3>Projects</h3>
+                    <div id="previewProjects"></div>
+                </section>
+
+                <section class="resume-block" data-block="education">
+                    <h3>Education</h3>
+                    <div id="previewEducation"></div>
+                </section>
+
+                <section class="resume-block" data-block="extra">
+                    <h3>Additional</h3>
+                    <div class="extra-grid">
+                        <div>
+                            <strong>Certifications</strong>
+                            <ul id="previewCertifications"></ul>
+                        </div>
+                        <div>
+                            <strong>Languages</strong>
+                            <ul id="previewLanguages"></ul>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="resume-block no-print" data-block="documents">
+                    <h3>Uploaded Documents</h3>
+                    <ul id="previewDocuments" class="document-list"></ul>
+                </section>
+            </article>
+        </aside>
+    </main>
+
+    <template id="experienceTemplate">
+        <div class="entry-card" data-entry>
+            <div class="entry-top">
+                <strong>Experience item</strong>
+                <button class="remove-entry" type="button" title="Remove">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6.4 5 12.6 12.6-1.4 1.4L5 6.4 6.4 5Zm12.6 1.4L6.4 19 5 17.6 17.6 5 19 6.4Z"/></svg>
+                </button>
+            </div>
+            <div class="grid two">
+                <label>Role<input data-field="role" type="text" placeholder="Web Developer Intern"></label>
+                <label>Company<input data-field="company" type="text" placeholder="ABC Technologies"></label>
+                <label>Start<input data-field="start" type="text" placeholder="Jan 2025"></label>
+                <label>End<input data-field="end" type="text" placeholder="Present"></label>
+            </div>
+            <label>Highlights<textarea data-field="details" rows="4" placeholder="Built responsive UI with React&#10;Improved page speed by 30%&#10;Integrated REST API data"></textarea></label>
+        </div>
+    </template>
+
+    <template id="projectTemplate">
+        <div class="entry-card" data-entry>
+            <div class="entry-top">
+                <strong>Project item</strong>
+                <button class="remove-entry" type="button" title="Remove">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6.4 5 12.6 12.6-1.4 1.4L5 6.4 6.4 5Zm12.6 1.4L6.4 19 5 17.6 17.6 5 19 6.4Z"/></svg>
+                </button>
+            </div>
+            <div class="grid two">
+                <label>Project<input data-field="name" type="text" placeholder="Resume Builder"></label>
+                <label>Tech stack<input data-field="tech" type="text" placeholder="HTML, CSS, JavaScript"></label>
+                <label class="wide">Link<input data-field="link" type="url" placeholder="https://github.com/username/project"></label>
+            </div>
+            <label>Highlights<textarea data-field="details" rows="4" placeholder="Created live preview and printable resume&#10;Stored applicant data locally"></textarea></label>
+        </div>
+    </template>
+
+    <template id="educationTemplate">
+        <div class="entry-card" data-entry>
+            <div class="entry-top">
+                <strong>Education item</strong>
+                <button class="remove-entry" type="button" title="Remove">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6.4 5 12.6 12.6-1.4 1.4L5 6.4 6.4 5Zm12.6 1.4L6.4 19 5 17.6 17.6 5 19 6.4Z"/></svg>
+                </button>
+            </div>
+            <div class="grid two">
+                <label>Degree<input data-field="degree" type="text" placeholder="Bachelor of Computer Applications"></label>
+                <label>Institution<input data-field="school" type="text" placeholder="University of Mysuru"></label>
+                <label>Year<input data-field="year" type="text" placeholder="2026"></label>
+                <label>Result<input data-field="result" type="text" placeholder="CGPA 8.5"></label>
+            </div>
+        </div>
+    </template>
+
+    <script src="script.js"></script>
+</body>
+</html>
